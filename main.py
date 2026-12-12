@@ -1,15 +1,16 @@
 import os
 
 TIP = (
-    "Tip: When Dr Patel asks questions with 2 tools in your mouth, "
-    "blink once for yes, because nodding starts an accidental headbutt."
+    "Tip: Daniel's life bar hit 99% in 2021 and froze there, because he "
+    "rehearses his coffee order in the car, then blanks and orders tea."
 )
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
+    os.umask(0o022)
+    os.makedirs("/output", mode=0o755, exist_ok=True)
     path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(TIP + "\n")
     os.chmod(path, 0o644)
 
