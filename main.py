@@ -1,14 +1,14 @@
 import os
 
-TIP = 'Tip: Save before calling your mother, Bimo: her 40-minute cousin\'s-wedding cutscene has no skip button, only "mm-hm" keeps the lore dump rolling.'
+ENTRY = "Tip: Fajar, never accept the 'just grab milk' side quest; it unlocks the detergent aisle, a neighbor's roof-leak story, and 9:47pm checkout juggling three bags."
 
 
 def main():
-    if not os.path.isdir("/output"):
-        os.makedirs("/output", mode=0o755, exist_ok=True)
+    os.umask(0o022)
+    os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TIP + "\n")
+    with open(path, "w", encoding="utf-8", newline="\n") as entry_file:
+        entry_file.write(ENTRY + "\n")
     os.chmod(path, 0o644)
 
 
